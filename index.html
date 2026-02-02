@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Only You 💖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffd6e8, #ff5d8f, #a4133c);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', 'Poppins', serif;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 0, 85, 0.65);
+      transform: rotate(45deg);
+      animation: float 12s linear infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 0, 85, 0.65);
+      border-radius: 50%;
+    }
+    .heart::before { top: -8px; left: 0; }
+    .heart::after { left: -8px; top: 0; }
+
+    @keyframes float {
+      from { transform: translateY(110vh) rotate(45deg); }
+      to { transform: translateY(-20vh) rotate(45deg); }
+    }
+
+    /* Chat-style card */
+    .card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,255,255,0.9));
+      backdrop-filter: blur(14px);
+      padding: 2.5rem 2.2rem 3.5rem;
+      border-radius: 32px;
+      width: 420px;
+      max-width: 92%;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+      animation: pop 0.9s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .chat {
+      background: linear-gradient(135deg, #ffe5ec, #fff0f5);
+      padding: 1.4rem 1.6rem;
+      border-radius: 24px 24px 24px 6px;
+      color: #6a040f;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      box-shadow: inset 0 4px 10px rgba(255,255,255,0.7);
+      margin-bottom: 1.8rem;
+      min-height: 3.5em;
+    }
+
+    .typing::after {
+      content: '▋';
+      animation: blink 1s infinite;
+      margin-left: 2px;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.2rem;
+      position: relative;
+    }
+
+    .yes {
+      width: 170px;
+      height: 170px;
+      background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1rem;
+      box-shadow: 0 20px 50px rgba(255, 77, 109, 0.7);
+      animation: heartbeat 1.8s infinite;
+      transition: transform 0.3s;
+    }
+
+    .yes:hover { transform: scale(1.1); }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .no {
+      padding: 0.7rem 1.5rem;
+      background: #dee2e6;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      position: absolute;
+      right: -10px;
+      bottom: -35px;
+      white-space: nowrap;
+    }
+
+    /* Love page */
+    .love-page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #ffb3c6, #ff4d6d, #800f2f);
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .love-box {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(18px);
+      padding: 3.5rem 3rem;
+      border-radius: 36px;
+      box-shadow: 0 35px 90px rgba(0,0,0,0.4);
+      animation: pop 1s ease;
+    }
+
+    .love-box h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .love-box p {
+      font-size: 1.5rem;
+      opacity: 0.95;
+    }
+
+    @media (max-width: 480px) {
+      .yes { width: 140px; height: 140px; font-size: 1.05rem; }
+      .chat { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="mainCard">
+    <div class="chat typing" id="chatText"></div>
+
+    <div class="buttons">
+      <div class="yes" id="yesBtn" onclick="sayYes()">💖 YES 💖</div>
+      <div class="no" id="noBtn">You have no options 😌</div>
+    </div>
+  </div>
+
+  <div class="love-page" id="lovePage">
+    <div class="love-box">
+      <h2>❤️ I love you ❤️</h2>
+      <p>SMOLU, my heart chose you — always 💘</p>
+    </div>
+  </div>
+
+  <script>
+    // typing animation text
+    const message = "Will you be my Valentine, HIMANSHI? 💕✨";
+    let index = 0;
+    const chat = document.getElementById('chatText');
+
+    function typeText() {
+      if (index < message.length) {
+        chat.textContent += message.charAt(index);
+        index++;
+        setTimeout(typeText, 70);
+      }
+    }
+    typeText();
+
+    // floating hearts
+    for (let i = 0; i < 45; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random() * 8 + 's';
+      heart.style.opacity = Math.random();
+      document.body.appendChild(heart);
+    }
+
+    // YES button text rotation
+    const yesTexts = [
+      '💖 YES 💖',
+      'All I have is you 🥺❤️',
+      'Only you forever 💍✨',
+      'My heart says YOU 💘'
+    ];
+    let yesIndex = 0;
+    const yesBtn = document.getElementById('yesBtn');
+    setInterval(() => {
+      yesIndex = (yesIndex + 1) % yesTexts.length;
+      yesBtn.textContent = yesTexts[yesIndex];
+    }, 2200);
+
+    // NO button auto run
+    const noBtn = document.getElementById('noBtn');
+    function runAway() {
+      const x = Math.random() * 260 - 130;
+      const y = Math.random() * 240 - 120;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    setInterval(runAway, 900);
+    noBtn.addEventListener('mouseenter', runAway);
+
+    function sayYes() {
+      document.getElementById('mainCard').style.display = 'none';
+      document.getElementById('lovePage').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
